@@ -4,22 +4,6 @@ end; local math = _tl_compat and _tl_compat.math or math; local string = _tl_com
 _tl_compat and _tl_compat.table or table; local type = type
 local inspect = { Options = {} }
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 inspect._VERSION = 'inspect.lua 3.1.0'
 inspect._URL = 'http://github.com/kikito/inspect.lua'
 inspect._DESCRIPTION = 'human-readable representations of tables'
