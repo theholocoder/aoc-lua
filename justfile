@@ -1,4 +1,5 @@
-current_year := "2025"
+# Override with e.g. `AOC_YEAR=2025 just run 1`.
+current_year := env_var_or_default("AOC_YEAR", `if [ "$(date +%m)" = "12" ]; then date +%Y; else echo $(( $(date +%Y) - 1 )); fi`)
 
 # Default recipe to display help information
 default:
@@ -56,9 +57,9 @@ gen-year:
 
 # Initialize a new year directory
 init:
-    mkdir -p {{current_year}}/inputs
-    echo "Initialized year {{current_year}}"
-                
+    @mkdir -p {{current_year}}/inputs
+    @echo "Initialized year {{current_year}}"
+
 # List all puzzles for a year with their names
 list:
     @LUA_PATH="./?.lua;./?/init.lua;;" lua scripts/list_puzzles.lua {{current_year}} --with-tests

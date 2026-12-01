@@ -19,31 +19,36 @@ Solutions for [Advent of Code](https://adventofcode.com/) challenges written in 
 
 ## Usage
 
+### Selecting the year
+
+The year is detected automatically: in December it is the current year, during the rest of the
+year it is the previous one (the latest event). Override it with the `AOC_YEAR` environment variable:
+
+```bash
+AOC_YEAR=2025 just list
+```
+
 ### Generate a new day solution
 
 ```bash
-just gen 2024 1  # Creates 2024/day01.lua and input files
-```
-
-### Generate all days for a year
-
-```bash
-just gen-year 2024  # Creates day01.lua through day25.lua
+just gen 1       # Creates YEAR/day01.lua and its input files
+just gen-year    # Creates day01.lua through day12.lua
 ```
 
 ### Run a solution
 
 ```bash
-just run 2024 1      # Run both parts for 2024 day 1
-just p1 2024 1       # Run only part 1
-just p2 2024 1       # Run only part 2
+just run 1       # Run both parts for day 1
+just p1 1        # Run only part 1
+just p2 1        # Run only part 2
 ```
 
 ### Test with example input
 
 ```bash
-just example 2024 1  # Run with example input
-just test 2024 1     # Alias for example
+just test 1      # Run with inputs/day01_example.txt
+just test-all    # Test every generated day
+just list        # List puzzles with example test status and stars
 ```
 
 ### Manual execution
@@ -51,20 +56,19 @@ just test 2024 1     # Alias for example
 You can also run solutions directly:
 
 ```bash
-cd 2024
-lua day01.lua inputs/day01.txt     # Both parts
-lua day01.lua inputs/day01.txt 1   # Part 1 only
-lua day01.lua inputs/day01.txt 2   # Part 2 only
+cd 2026
+LUA_PATH="../?.lua;../?/init.lua;;" lua day01.lua inputs/day01.txt     # Both parts
+LUA_PATH="../?.lua;../?/init.lua;;" lua day01.lua inputs/day01.txt 1   # Part 1 only
 ```
 
 ## Development Workflow
 
-1. Generate day file: `just gen 2024 1`
-2. Paste input data into `2024/inputs/day01.txt`
-3. Paste example into `2024/inputs/day01_example.txt` (optional)
-4. Implement solution in `2024/day01.lua`
-5. Test: `just test 2024 1`
-6. Run: `just run 2024 1`
+1. Generate day file: `just gen 1`
+2. Paste input data into `YEAR/inputs/day01.txt`
+3. Paste example into `YEAR/inputs/day01_example.txt`
+4. Implement solution in `YEAR/day01.lua`
+5. Test: `just test 1`
+6. Run: `just run 1`
 
 ## Utilities
 
@@ -122,15 +126,8 @@ return Day
 ## Quick Start
 
 ```bash
-# Generate day 1 of 2024
-just gen 2024 1
-
-# Edit the file and add your solution
-vim 2024/day01.lua
-
-# Add your puzzle input
-vim 2024/inputs/day01.txt
-
-# Run your solution
-just run 2024 1
+just gen 1                 # Generate day 1 of the current event
+vim 2026/day01.lua         # Write your solution
+vim 2026/inputs/day01.txt  # Add your puzzle input
+just run 1                 # Run it
 ```
